@@ -138,7 +138,23 @@ body:has(dialog[open]) { overflow:hidden }
   .opening .prose { display:block }
   .grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
-</style></head><body>
+</style><style id="site-protection-css">
+  html, body, * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  img, picture, video, svg {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+  }
+  @media print {
+    html, body { display: none !important; }
+  }
+</style>
+</head><body>
 <div class="ambient" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <main>
 <header class="hero">
@@ -410,5 +426,51 @@ addEventListener('scroll', updateProgress, {passive:true});
 addEventListener('resize', updateProgress);
 addEventListener('load', updateProgress);
 updateProgress();
+</script>
+<script id="site-protection-js">
+(function () {
+  'use strict';
+
+  const block = function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  };
+
+  ['contextmenu', 'selectstart', 'copy', 'cut', 'paste', 'dragstart'].forEach(function (evt) {
+    document.addEventListener(evt, block, { capture: true });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    const key = (e.key || '').toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === 'F12' ||
+      (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+      (ctrlOrMeta && e.altKey && ['i', 'j', 'c'].includes(key)) ||
+      (ctrlOrMeta && ['u', 's', 'p', 'c', 'x', 'a'].includes(key))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, { capture: true });
+
+  const lockPage = function (locked) {
+    if (!document.body) return;
+    document.body.style.visibility = locked ? 'hidden' : '';
+  };
+
+  setInterval(function () {
+    const t0 = performance.now();
+    debugger;
+    const paused = (performance.now() - t0) > 100;
+    lockPage(paused);
+    if (typeof console !== 'undefined' && console.clear) {
+      try { console.clear(); } catch (_) {}
+    }
+  }, 800);
+})();
 </script>
 </body></html>

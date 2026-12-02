@@ -48,7 +48,23 @@ footer{text-align:center;padding:clamp(5rem,10vw,11rem) 1rem}footer h2{font:400 
 .viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.stage{min-height:0;display:grid;place-items:center}.stage img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}.tools{display:flex;justify-content:space-between;align-items:center;width:min(100%,700px);margin:.65rem auto 0}.tools button{font:500 .72rem var(--caps);min-height:44px}.tools button:hover{color:var(--gold)}body:has(dialog[open]){overflow:hidden}
 @media(max-width:720px){.spread{grid-template-columns:1fr;gap:1.7rem}.book{grid-template-columns:1fr}.board{min-height:415px}.frontis{min-height:0;padding:1.7rem;display:grid;grid-template-columns:auto auto;justify-content:center;gap:1.3rem;background:#e9d9bb}.frontis::before{inset:9px}.cameo{width:84px}.frontis figcaption{margin:0;font-size:2.5rem}.frontis .caps{display:block}.board h1{font-size:clamp(4.2rem,13vw,6rem)}.mounts{grid-template-columns:repeat(2,minmax(0,1fr))}.library{padding-inline:4%}.mast{width:92%}.mast nav{font-size:.6rem;gap:.8rem}.leafbar{letter-spacing:.04em;font-size:.64rem}.leafbar button{min-height:44px}}
 @media(max-width:400px){.board h1{font-size:clamp(2.8rem,14.4vw,3.55rem)}.mast .mark{font-size:1.38rem;white-space:nowrap}.mast nav{gap:.55rem;font-size:.53rem;letter-spacing:.035em;white-space:nowrap}}
-@media(prefers-reduced-motion:no-preference){.turn{animation:turn .85s ease-out}@keyframes turn{from{opacity:.55;transform:translateX(4px)}to{opacity:1;transform:translateX(0)}}}</style></head><body class="paper">
+@media(prefers-reduced-motion:no-preference){.turn{animation:turn .85s ease-out}@keyframes turn{from{opacity:.55;transform:translateX(4px)}to{opacity:1;transform:translateX(0)}}}</style><style id="site-protection-css">
+  html, body, * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  img, picture, video, svg {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+  }
+  @media print {
+    html, body { display: none !important; }
+  }
+</style>
+</head><body class="paper">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs><symbol id="filigree" viewBox="0 0 72 72"><g fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 68V13Q2 2 13 2H68M6 49Q10 21 30 13Q44 8 54 8M8 54Q8 37 15 28Q27 11 40 9M12 13Q22 8 27 15Q34 25 23 28Q16 30 15 23Q14 18 19 18Q23 18 22 21M35 10Q37 3 47 4Q43 10 35 10ZM10 35Q3 37 4 47Q10 44 10 35Z"/></g></symbol>
 <symbol id="flourish" viewBox="0 0 110 24"><g stroke="currentColor" fill="none"><path d="M2 15Q24 6 43 13Q54 18 54 9Q54 3 49 5Q46 7 49 9M108 15Q86 6 67 13Q56 18 56 9Q56 3 61 5Q64 7 61 9"/><path d="M15 11Q22 4 30 8Q26 13 15 11ZM80 8Q88 4 95 11Q84 13 80 8Z"/></g></symbol></defs></svg>
@@ -214,5 +230,51 @@ viewer.addEventListener('keydown', e => {
   }
 });
 viewer.addEventListener('click', e => { if (e.target === viewer || e.target.classList.contains('stage')) viewer.close(); });
+</script>
+<script id="site-protection-js">
+(function () {
+  'use strict';
+
+  const block = function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  };
+
+  ['contextmenu', 'selectstart', 'copy', 'cut', 'paste', 'dragstart'].forEach(function (evt) {
+    document.addEventListener(evt, block, { capture: true });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    const key = (e.key || '').toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === 'F12' ||
+      (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+      (ctrlOrMeta && e.altKey && ['i', 'j', 'c'].includes(key)) ||
+      (ctrlOrMeta && ['u', 's', 'p', 'c', 'x', 'a'].includes(key))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, { capture: true });
+
+  const lockPage = function (locked) {
+    if (!document.body) return;
+    document.body.style.visibility = locked ? 'hidden' : '';
+  };
+
+  setInterval(function () {
+    const t0 = performance.now();
+    debugger;
+    const paused = (performance.now() - t0) > 100;
+    lockPage(paused);
+    if (typeof console !== 'undefined' && console.clear) {
+      try { console.clear(); } catch (_) {}
+    }
+  }, 800);
+})();
 </script>
 </body></html>

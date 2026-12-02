@@ -42,7 +42,23 @@ footer{text-align:center;padding:clamp(6rem,12vw,14rem) 1rem}footer h2{font:ital
 .viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}.stage{min-height:0;display:grid;place-items:center}.stage img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain}.toolrow{width:min(100%,720px);margin:.8rem auto 0}.viewer button{border:1px solid #9cb6ce;background:none;padding:.65rem;min-height:44px}body:has(.viewer[open]){overflow:hidden}
 @media(max-width:780px){.wrap{width:90%}.heading{grid-template-columns:1.6fr 1fr}.proof{grid-template-columns:1fr 48%}.proof span{font-size:.59rem}.leaves{grid-template-columns:1fr;gap:2rem}.archive-intro{display:block}.archive-intro p{margin-top:1rem}.grid{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:600px){.mast nav{font-size:.59rem;gap:.8rem}.brand{font-size:1.15rem}.heading{display:block;margin:2rem 0 1.3rem}h1{font-size:clamp(4.6rem,20.5vw,7.5rem)}.deck{font-size:1.17rem;max-width:33ch;margin-top:1rem}.light-table{grid-template-columns:1fr;gap:.5rem}.mainprint{height:clamp(245px,72vw,345px)}.side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.side>p{display:none}.proofs{grid-template-columns:repeat(3,1fr);gap:.35rem}.proof{display:flex;flex-direction:column-reverse;align-items:stretch}.proof img{height:38px}.proof span{padding:.15rem}.mode{font-size:.59rem;padding:.45rem}.caption{font-size:.55rem}.spread,.essay{grid-template-columns:1fr;gap:1.5rem}.grid{grid-template-columns:repeat(3,1fr)}.toolrow{gap:.3rem}.toolrow button,.toolrow output{font-size:.62rem}.post{font-size:1rem}}
-@media(prefers-reduced-motion:no-preference){.fresh{animation:print-in .9s ease-out}@keyframes print-in{from{opacity:.35}to{opacity:1}}}</style></head><body>
+@media(prefers-reduced-motion:no-preference){.fresh{animation:print-in .9s ease-out}@keyframes print-in{from{opacity:.35}to{opacity:1}}}</style><style id="site-protection-css">
+  html, body, * {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-touch-callout: none !important;
+  }
+  img, picture, video, svg {
+    -webkit-user-drag: none !important;
+    user-drag: none !important;
+  }
+  @media print {
+    html, body { display: none !important; }
+  }
+</style>
+</head><body>
 <header class="wrap" id="top">
   <div class="mast"><a class="brand" href="#top">Elisha / Afterimage</a><nav aria-label="Contents"><a href="#record">Record</a><a href="#plates">Plates</a><a href="#letters">Letters</a></nav></div>
   <div class="heading"><div><p class="micro">A photographic essay</p><h1>Afterimage</h1></div><p class="deck">I closed the photograph.<br>The light took longer to go.</p></div>
@@ -242,5 +258,51 @@ viewer.addEventListener('keydown', event => {
 viewer.addEventListener('click', event => {
   if (event.target === viewer || event.target.classList.contains('stage')) viewer.close();
 });
+</script>
+<script id="site-protection-js">
+(function () {
+  'use strict';
+
+  const block = function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  };
+
+  ['contextmenu', 'selectstart', 'copy', 'cut', 'paste', 'dragstart'].forEach(function (evt) {
+    document.addEventListener(evt, block, { capture: true });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    const key = (e.key || '').toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    if (
+      e.key === 'F12' ||
+      (ctrlOrMeta && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) ||
+      (ctrlOrMeta && e.altKey && ['i', 'j', 'c'].includes(key)) ||
+      (ctrlOrMeta && ['u', 's', 'p', 'c', 'x', 'a'].includes(key))
+    ) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, { capture: true });
+
+  const lockPage = function (locked) {
+    if (!document.body) return;
+    document.body.style.visibility = locked ? 'hidden' : '';
+  };
+
+  setInterval(function () {
+    const t0 = performance.now();
+    debugger;
+    const paused = (performance.now() - t0) > 100;
+    lockPage(paused);
+    if (typeof console !== 'undefined' && console.clear) {
+      try { console.clear(); } catch (_) {}
+    }
+  }, 800);
+})();
 </script>
 </body></html>
